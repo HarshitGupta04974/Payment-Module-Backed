@@ -6,7 +6,8 @@ RUN mvn clean package -DskipTests
 
 FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
-RUN useradd -m -u 1001 appuser && usermod -a -G 1000 appuser
+# Create group 1000 first, then create the user and add them to it
+RUN groupadd -g 1000 render-secrets && useradd -m -u 1001 -G render-secrets appuser
 COPY --from=builder /app/target/*.jar app.jar
 USER appuser
 EXPOSE 8080
