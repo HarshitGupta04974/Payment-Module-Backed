@@ -5,7 +5,8 @@ import com.pay.infrastructure.respository.AccountViewRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import java.util.Map;
+import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
@@ -34,5 +35,9 @@ public class AccountQueryController {
         return repository.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+    @GetMapping("/query/health")
+    public ResponseEntity<String> healthCheck() {
+        return ResponseEntity.ok("Query side is healthy");
     }
 }

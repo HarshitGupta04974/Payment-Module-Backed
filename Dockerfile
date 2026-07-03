@@ -1,29 +1,13 @@
-# -------- BUILD STAGE --------
-FROM maven:3.9.9-eclipse-temurin-17 AS builder
-
+FROM maven:3.9.6-eclipse-temurin-17 AS builder
 WORKDIR /app
-
-# Copy only pom.xml first (for caching dependencies)
 COPY pom.xml .
-RUN mvn dependency:go-offline
-
-# Copy source code
 COPY src ./src
-
-# Build jar
 RUN mvn clean package -DskipTests
 
-
-# -------- RUN STAGE --------
-FROM eclipse-temurin:17-jdk-jammy
-
+FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
-
-# Copy built jar from builder stage
+RUN useradd -m -u 1001 appuser && usermod -a -G 1000 appuser
 COPY --from=builder /app/target/*.jar app.jar
-
-# Railway needs this port
+USER appuser
 EXPOSE 8080
-
-# Run app
 ENTRYPOINT ["java", "-jar", "app.jar"]

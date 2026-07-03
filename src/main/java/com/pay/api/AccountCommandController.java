@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 @RestController
 @RequestMapping("/api/v1/accounts")
 @RequiredArgsConstructor
-public class AccountCommandController {
+public class    AccountCommandController {
 
     private final AccountCommandHandler commandHandler;
 
@@ -53,7 +53,13 @@ public class AccountCommandController {
         commandHandler.handleWithdrawal(request.getCommandId(), id, request.getAmount());
         return ResponseEntity.accepted().body("Withdrawal request accepted.");
     }
-
+    /**
+     * Simple health check endpoint to verify the controller is up and responding.
+     */
+    @GetMapping("/command/health")
+    public ResponseEntity<String> healthCheck() {
+        return ResponseEntity.ok("Command side is healthy");
+    }
 //    @PostMapping("/test/run-concurrency")
 //    public ResponseEntity<Map<String, Object>> runStressTest(
 //            @RequestParam UUID accountId,

@@ -5,6 +5,7 @@ import com.pay.infrastructure.entity.AccountView;
 import com.pay.infrastructure.respository.AccountViewRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -91,5 +92,15 @@ public class TestController {
                 duration, successCount.get(), failureCount.get());
 
         return result;
+    }
+    /**
+     * Simple health check endpoint to verify the Test controller is up and responding.
+     */
+    @GetMapping("/test/health")
+    public  ResponseEntity<Map<String, String>> healthCheck() {
+        Map<String, String> status = new HashMap<>();
+        status.put("status", "UP");
+        status.put("service", "Concurrency Test Service");
+        return ResponseEntity.ok(status);
     }
 }
