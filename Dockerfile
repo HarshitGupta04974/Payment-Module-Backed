@@ -11,4 +11,5 @@ RUN groupadd -g 1000 render-secrets && useradd -m -u 1001 -G render-secrets appu
 COPY --from=builder /app/target/*.jar app.jar
 USER appuser
 EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Update this line at the bottom of your Dockerfile
+ENTRYPOINT ["java", "-Xmx300m", "-Xms150m", "-XX:+UseSerialGC", "-jar", "app.jar"]
